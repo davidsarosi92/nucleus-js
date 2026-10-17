@@ -1,0 +1,28 @@
+# nucleus-db — the JavaScript/TypeScript driver
+
+> **This repository mirrors
+> [`drivers/js`](https://github.com/davidsarosi92/nucleus/tree/main/drivers/js)
+> of [nucleus](https://github.com/davidsarosi92/nucleus)**, where the driver
+> is developed and tested beside the server: issues and pull requests go
+> there.  Each commit here is one of nucleus's, named by its
+> `nucleus-commit:` line.  The engine of the embedded edition is built there
+> too; its releases carry it.
+
+Node.js, no dependencies, Promise API, written in TypeScript (Node 22.6+
+runs `src/index.ts` directly; `npm run build` emits `dist/` with typings).
+
+```ts
+import { connect, Decimal } from "nucleus-db";
+
+const db = await connect();          // 127.0.0.1:20035, user/password "nucleus"
+await db.query("INSERT INTO t VALUES ($1, $2)", [1, Decimal.parse("9.99")]);
+const { rows } = await db.query("SELECT * FROM t");
+await db.transaction(async (tx) => { /* … */ });
+await db.close();
+```
+
+Types: `boolean`, `number` (or `bigint` beyond 2^53), `Decimal` (exact),
+`string`, `Date` (date, timestamp, timestamptz — UTC, millisecond precision
+when read), `Interval`, arrays, `null`.  Errors are `NucleusError` with
+`code` (SQLSTATE).  Queries on one connection run one after another.
+Tests: `npm test`; example: `examples/js/quickstart.ts`.
