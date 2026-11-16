@@ -147,6 +147,6 @@ A sealed table's rows whose key their user holds: `await db.presentSubjectKey(su
 
 The driver: MIT — see [LICENSE](LICENSE).  The edition in WebAssembly (`wasm/nucleus.wasm`)
 and the Node addon is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/4162379b6e72a343aca9e571f1b81e836c1cd55c/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/ded0ab53fb23e07416e18cb55cdd57d797e11bac/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
