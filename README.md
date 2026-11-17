@@ -80,6 +80,7 @@ between the two by changing only that:
 const db = await connect("file:app.db");             // directory app.db, made if missing
 const mem = await connect(":memory:", { options: "cache=64MB" });
 const srv = await connect("nucleus://nucleus:nucleus@127.0.0.1:20035/nucleus?tls=true");
+const local = await connect({ host: "/tmp/nucleus.sock" }); // a server's Unix socket (nucleus server --socket)
 
 const shared = Database.open(":memory:");            // several sessions on one
 const a = await shared.connect(), b = await shared.connect({ user: "app" });
@@ -147,6 +148,6 @@ A sealed table's rows whose key their user holds: `await db.presentSubjectKey(su
 
 The driver: MIT — see [LICENSE](LICENSE).  The edition in WebAssembly (`wasm/nucleus.wasm`)
 and the Node addon is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/ded0ab53fb23e07416e18cb55cdd57d797e11bac/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/bb69940236c55aa00e6c228f87f67b90a8e64684/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
