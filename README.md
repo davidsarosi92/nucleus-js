@@ -144,10 +144,23 @@ key.decrypt(rows[0][0] as Buffer);      // "ann@example.com"
 
 A sealed table's rows whose key their user holds: `await db.presentSubjectKey(subject, secret)`.
 
+## Documents
+
+A collection's documents by MongoDB's requests (`CREATE COLLECTION`;
+nucleus DOCS.md §8.41, §10 *Documents*), in the connection's transaction:
+
+```ts
+const people = db.collection("people");
+await people.insertOne({ name: "ann", age: 34 });       // its _id
+await people.find({ age: { $gte: 30 } }, { projection: { name: 1 }, sort: { age: -1 }, limit: 10 });
+await people.updateOne({ name: "ann" }, { $inc: { age: 1 } }, { upsert: true });
+await people.deleteMany({ age: { $lt: 18 } });
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The edition in WebAssembly (`wasm/nucleus.wasm`)
 and the Node addon is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/33874f678db73ecc5784e229942f1e0ee7695781/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/4ac23d3baedd1dd3b919a2b0ef599d430848f86d/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
