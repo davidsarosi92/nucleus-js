@@ -193,10 +193,23 @@ const [task] = await jobs.take(1, 60_000);       // or by hand: take, then
 await jobs.fail(task, "timeout");                // finish(task) / fail(...): "retry" | "dead"
 ```
 
+## Live queries
+
+A query's result kept as the commits change it (nucleus DOCS.md §8.47):
+
+```ts
+const s = await db.subscribe("SELECT id, title FROM tasks WHERE done = $1", [false]);
+console.log(s.rows); // the result now
+for (;;) {
+  for (const { diff, row } of await s.changes(30000)) console.log(diff, row); // +1 came, -1 went
+  render(s.rows); // kept on this side
+}
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The edition in WebAssembly (`wasm/nucleus.wasm`)
 and the Node addon is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/377ee0c80898d4e55a8a55d7ac87ad6f41ec7e6a/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/6a402378457d0d776dce0817c5d6ff37cff3cd22/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
