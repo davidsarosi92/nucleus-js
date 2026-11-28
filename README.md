@@ -174,10 +174,29 @@ await jobs.process("workers", async (entries) => {   // objects, seq first
 await jobs.wait(0, 1000);                            // the newest seq
 ```
 
+## Task queues
+
+A task queue's tasks (`CREATE QUEUE`; nucleus DOCS.md §8.45): added (a
+row), taken under a lease, each done exactly once — the work's writes and
+the task's `FINISH` committed together; a task whose work fails is failed
+into a retry after the backoff or, past its attempts, a dead letter; one
+whose lease ran out while it worked is left to the worker that took it
+again:
+
+```ts
+const jobs = db.queueOf("jobs");
+await jobs.add({ kind: "resize", priority: 0 }); // its id
+await jobs.process(async (task) => {             // id, attempt, the columns
+  await db.query("INSERT INTO thumbnails VALUES ($1)", [task.id]);
+}, { limit: 10 });                               // tasks finished
+const [task] = await jobs.take(1, 60_000);       // or by hand: take, then
+await jobs.fail(task, "timeout");                // finish(task) / fail(...): "retry" | "dead"
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The edition in WebAssembly (`wasm/nucleus.wasm`)
 and the Node addon is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/1825cd0bcc12f1a6d93ad81f723d8686b0d07f96/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/377ee0c80898d4e55a8a55d7ac87ad6f41ec7e6a/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
