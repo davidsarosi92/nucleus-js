@@ -232,10 +232,24 @@ for (;;) {
 }
 ```
 
+## Sync
+
+A database in the process (or the browser's) as a device that holds a
+server's rows and writes them offline (nucleus DOCS.md §8.48):
+
+```ts
+const device = await connect("file:app.db");
+const server = await connect("nucleus://user:pw@host/db");
+await device.query("SYNC SHAPE mine AS SELECT * FROM todos WHERE list = 1");
+await device.sync(server);            // one round; sync(server, 30000) waits for a change
+await device.query("UPDATE todos SET done = true WHERE id = 1"); // offline too
+await device.syncSettle(server);      // rounds until nothing is left to send
+```
+
 ## Licence
 
 The driver: MIT — see [LICENSE](LICENSE).  The edition in WebAssembly (`wasm/nucleus.wasm`)
 and the Node addon is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/0a95cfc71a6e4f6c99ccb7e6c44c96cea98f8389/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/3b654833c34e33ccfb8741820e069d9e77677252/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
