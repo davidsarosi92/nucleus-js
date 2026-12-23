@@ -84,8 +84,9 @@ await db.query("SELECT ...", [], { signal: stop.signal });   // rejects: code 57
 The signal cancels its own statement and no other of the connection's:
 not sent yet, it is not sent; running, the server stops it, asked over a
 connection of its own (protocol version 17); ended, nothing.  The
-connection goes on.  A database in this process, one over HTTP and an
-older server cannot stop a statement that runs: it goes to its end.
+connection goes on.  A database in this process (Node) does so too; one
+in a page, one over HTTP and an older server cannot stop a statement
+that runs: it goes to its end.
 
 > **New in 0.4.8.** `{ signal }` on `query` and `queryAll`.
 
@@ -327,6 +328,6 @@ cluster").
 
 The driver: MIT — see [LICENSE](LICENSE).  The edition in WebAssembly (`wasm/nucleus.wasm`)
 and the Node addon is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/2a5e60ba113235be24896a9be6ca6a01870f294d/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/47d70c19e83700234601780a21314a9c79a431f8/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
