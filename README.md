@@ -73,6 +73,22 @@ Tests: `npm test`; example: `examples/js/quickstart.ts`.
 Types from your schema: `nucleus codegen ts <db> --out schema.ts` writes an
 interface per table with its `select` and `fromRow(row)` (DOCS §8.37).
 
+## Cancelling a statement
+
+```ts
+const stop = new AbortController();
+setTimeout(() => stop.abort(), 5000);
+await db.query("SELECT ...", [], { signal: stop.signal });   // rejects: code 57014
+```
+
+The signal cancels its own statement and no other of the connection's:
+not sent yet, it is not sent; running, the server stops it, asked over a
+connection of its own (protocol version 17); ended, nothing.  The
+connection goes on.  A database in this process, one over HTTP and an
+older server cannot stop a statement that runs: it goes to its end.
+
+> **New in 0.4.8.** `{ signal }` on `query` and `queryAll`.
+
 ## A pool
 
 > **New in 0.4.7.** `Pool`, a pool of connections (Node), as the Python driver's.
@@ -311,6 +327,6 @@ cluster").
 
 The driver: MIT — see [LICENSE](LICENSE).  The edition in WebAssembly (`wasm/nucleus.wasm`)
 and the Node addon is the database,
-AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/008afb66d249611a5f12d5a8e5bf747740628321/COPYRIGHT)): a program that
+AGPL-3.0-only (the repository's [COPYRIGHT](https://github.com/davidsarosi92/nucleus/blob/2a5e60ba113235be24896a9be6ca6a01870f294d/COPYRIGHT)): a program that
 opens a database in its own process with it is a work based on the
 database; one that only reaches a nucleus server is not.
